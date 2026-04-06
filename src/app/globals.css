@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* stephango.com–inspired: warm paper + sharp black type */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --sg-bg: #fdfdf5;
+  --sg-text: #000000;
+  --sg-muted: #737373;
+  --sg-faint: #a3a3a3;
+  --sg-border: rgba(0, 0, 0, 0.09);
+  --sg-link: #000000;
+  --sg-code-bg: rgba(0, 0, 0, 0.05);
+}
+
+html.dark {
+  --sg-bg: #121212;
+  --sg-text: #fafafa;
+  --sg-muted: #a3a3a3;
+  --sg-faint: #737373;
+  --sg-border: rgba(255, 255, 255, 0.1);
+  --sg-link: #fafafa;
+  --sg-code-bg: rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  --color-sg-bg: var(--sg-bg);
+  --color-sg-text: var(--sg-text);
+  --color-sg-muted: var(--sg-muted);
+  --color-sg-faint: var(--sg-faint);
+  --color-sg-border: var(--sg-border);
+  --color-sg-link: var(--sg-link);
+  --color-sg-code-bg: var(--sg-code-bg);
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+html.dark ::selection {
+  background: rgba(255, 255, 255, 0.15);
+}
